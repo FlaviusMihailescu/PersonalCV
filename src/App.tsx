@@ -6,18 +6,20 @@ type CVData = {
   contacts: { label: string; value: string }[]
   portofolio: { label: string; value: string }[]
   about: string[]
-  skills: string[]
+  skills: { category: string; items: string[] }[]
   hobbies: string[]
   experience: { role: string; company: string; location: string; years: string; bullets: string[] }[]
+  projects: { name: string; bullets: string[] }[]
+  courses: { name: string; year: string }[]
   education: { school: string; degree: string; years: string; location?: string }[]
   photoUrl: string
 }
 
 const cvData: CVData = {
   name: "Flavius Mihailescu",
-  title: "Software Engineer",
+  title: "DevOps Engineer",
   contacts: [
-    { label: "Location:", value: "Timisoara, 307200" },
+    { label: "Location:", value: "Timisoara, Timis, Romania" },
     { label: "Phone:", value: "0734376186" },
     { label: "Email:", value: "flaviusmihailescu30@gmail.com" },
     { label: "Linkedin:", value: "www.linkedin.com/in/flavius-mihailescu-732535199" },
@@ -28,131 +30,141 @@ const cvData: CVData = {
     { label: "Posts App:", value: "https://graphql-render-1.onrender.com" },
   ],
   about:
-    ["🚘: I am a dedicated and ambitious developer with over 4 years of professional experience in the automotive industry specializing in AUTOSAR and related technologies.",
-    "🌐: Alongside my automotive career, I have actively developed personal projects in web development, mobile applications, and database management, demonstrating my passion for continuous learning and versatility in the tech field. My diverse skill set and hands-on experience enable me to approach challenges creatively and deliver innovative solutions."],
-  skills: ["JavaScript", "NodeJS", "ExpressJS","REST APIs", "MongoBD", "Firebase", "Sql", "Git", "Jenkins", "SVN", "Agile", "C/C++", "Embedded Systems"],
+    ["☁️: Dedicated and ambitious developer with 5 years of professional experience in Software Development.",
+    "🌐: Alongside my career, I actively build embedded solutions, web development applications, cloud architecture, database management, and DevOps automation, demonstrating my passion for continuous learning and versatility across the technology landscape. My diverse skill set and hands-on experience enable me to approach challenges creatively and deliver innovative platform engineering solutions."],
+  skills: [
+    { category: "Languages and Frameworks", items: ["JavaScript/TypeScript", "Python", "Bash", "PowerShell", "YAML", "CMake", "NodeJS", "ExpressJS", "React", "RESTful and GraphQL APIs", "C/C++", "C#", "Linux"] },
+    { category: "Cloud and DevOps", items: ["AWS", "Azure", "Docker", "Kubernetes", "Helm", "Terraform (OpenTofu)", "Ansible", "Nginx", "Redis", "GitLab CI/CD & API", "GitHub Actions", "Chocolatey"] },
+    { category: "Databases and Messaging", items: ["SQL", "MongoDB", "Firebase", "Kafka"] },
+    { category: "Testing & Security", items: ["GTest", "Mocha", "Chai", "DevSecOps", "SonarQube", "Software Supply Chain Security"] },
+    { category: "LLMs", items: ["GenerativeAI", "RAG", "LangChain", "MCPs", "Agents", "Skills"] },
+    { category: "Social", items: ["Communication", "Teamwork", "Problem Solving", "Adaptability", "Creativity"] },
+    { category: "Languages", items: ["English (Advanced)", "Romanian (Native)"] },
+  ],
   hobbies: ["➤ Exploring world through sport", "➤ Exploring programming areas"],
   experience: [
     {
-      role: "Javascript - NodeJS",
-      company: "Personal Projects",
-      location: "Remote",
-      years: "Present",
+      role: "DevOps Engineer",
+      company: "Porsche Engineering",
+      location: "Timisoara - Remote",
+      years: "June 2026 – Present",
       bullets: [
-        "➤ I have independently initiated the development of web applications, actively working to enhance my skills across all aspects of backend development.",
-        "➤ Currently, my focus is on mastering backend technologies using JavaScript, Node.js, Express.js, Sql and Non-Sql Databases, with the goal of building robust, scalable, and efficient server-side solutions.",
-        "➤ At the Moment, I'm working to create an online shop trying to cover as much features it's possible from NodeJS and ExpressJS technologies.",
-        "➤ Project functionalities: Authentication - SignUp & SignIn & Password Reset, Validation, Buy Product - Add to Cart and Order it, Generate PDF Orders, Add New Product and Edit Products based on your account, Product Details, See products on pages.",
-        "➤ Technologies",
-        "╰┈➤ The project was build following MVC - Separation of Concerns",
-        "╰┈➤ I used Middlewares / Endpoints and routes to handle requests from client",
-        "╰┈➤ Body parser to parse data from client",
-        "╰┈➤ File System Handle to parse file data from client",
-        "╰┈> Handling: Upload, Download, Filter(multer with mimetype and PdfKit with styling and pipe creation)",
-        "╰┈➤ I was trying both types (SQL and NonSql) of databases to see which one is better in case of my project",
-        "╰┈> Sql: MySql Clasic and Sequelize package following the ACID properties",
-        "╰┈> MongoDb: Clasic and Mongoose package(and compass)",
-        "╰┈➤ I protected the site against CSRF attacks using CSURF Express Library",
-        "╰┈➤ I made validation for all input fields in frontend side using constrains and multer library",
-        "╰┈➤ Send mail feature for password reset via NodeMailer - Sendgrid - Twilio",
-        "╰┈➤ Authentication and Authorization safety: crypto, bcrypt and Token",
-        "╰┈➤ Error Handling",
-        "╰┈➤ Pagination",
-        "╰┈➤ Communication Client-Server via REST APIs",
-        "╰┈➤ WebSocket via Socket.io",
-        "╰┈➤ Deployment(Helmet, SSL/TLS, compression)",
-        "╰┈➤ Unit testing using Mocha an Chai packages",
-        "",
-        "➤ Access Portofolio websites to see the projects!"
+        "➤ Cloud Architecture & Infrastructure as Code (IaC)",
+        "╰┈➤ Automated the provisioning of secure, scalable, and highly available cloud environments on Azure.",
+        "╰┈➤ Defined and managed multi-environment cloud resources using Terraform, ensuring consistency from staging to production (CI/CD).",
+        "➤ Container Orchestration & Platform Reliability",
+        "╰┈➤ Deployed and managed containerized workloads using Kubernetes and Helm charts.",
+        "╰┈➤ Enhanced cluster reliability, automated rollouts, and streamlined application scaling across modern cloud platforms.",
+        "➤ Artifact Management & Package Registry Solutions",
+        "╰┈➤ Configured and managed artifact repositories using GitLab Package Registry and JFrog Artifactory for build dependencies, binaries, and versioned releases.",
+        "╰┈➤ Automated Windows environment provisioning and package management using Chocolatey within CI/CD build pipelines.",
+        "➤ Automotive & Embedded CI/CD Optimization",
+        "╰┈➤ Engineered robust build and release pipelines tailored for complex automotive environments, cross-compilation toolchains, and software supply chain security.",
+        "╰┈➤ Maintained and optimized C/C++ dependency management using CMake and Conan to ensure reproducible, high-performance builds.",
       ]
     },
     {
-      role: "Software Engineer",
+      role: "DevOps Engineer",
       company: "Joyson Safety Systems",
       location: "Timisoara - Hybrid",
-      years: "Jul 2023 – Dec 2025",
+      years: "July 2023 – December 2025",
       bullets: [
-        "➤ I was worked for two and a half years contributing to the development of a platform (Basic Software) that is designed to be adaptable with minimal adjustments based on client requirements, serving as a foundation for all company projects.",
-        "➤ Worked on software for intelligent seat belts and steering wheels, including retraction and pretensioning systems for seat belts, hand-on detection, airbag deployment, and associated software and hardware components.",
-        "➤ Collaborated with software, hardware, and system teams to create a prototype that serves as the basis for all upcoming company projects.",
-        "➤ Gained an overview understanding of a complete project lifecycle management, including system team and client interaction, from initial development to integration.",
-        "➤ Explored various AUTOSAR fields (Basic SW, MCAL, RTE) and deepening knowledge in some components via implementation or integration of modules(Diagnosis, MCAL, Mpu, SBC, Functional Safety, Cyber Security).",
-        "➤ Enjoined with new tools such as Vector Stack (DaVinci's, Candela, Canoe), WinIdea debugging, SVN version control, Bamboo for continuous integration, and enterprise architect tool.",
-      ]
-    },
-    {
-      role: "C# .NET Mobile Android Application, Embedded and Microcontroller, Firebase, IOT",
-      company: "Personal Project",
-      location: "Remote",
-      years: "Jan 2023 - Jul 2023",
-      bullets: [
-        "➤ Project Description",
-        "╰┈➤ Intercom system with control from a mobile application, with the ability to view the history and perform video surveillance.",
-        "➤ Technologies",
-        "╰┈➤ MobileAPP",
-        "╰┈> Notification | RealTime Calling | Notfications| Calls History | Live surveillance | Video History in Cloud | Separation based on Account",
-        "╰┈> SignUp | SignIn | 2FA Authentication | Password Reset | RealTime Validation",
-        "╰┈➤ Embedded",
-        "╰┈> PWM Motor | PIR Sesor | LCD and Keyboard | H Bridge | Leds and Buttons",
-        "╰┈➤ Firebase",
-        "╰┈> Accounts Table | Calls Tables | Video storage | Relationship based on accounts",
-        "➤ Project Presentation",
-        "╰┈➤ https://youtu.be/N3Szf0RnGhs?si=ezPPJueCu6LoRhE9", 
-        "╰┈➤ https://youtu.be/xMZaaEF9UmE?si=zleXr6QoRKumRpoX"
+        "➤ Designed and maintained scalable CI/CD pipelines using GitLab CI/CD, GitLab API integrations, and GitHub Actions, automating build, test, and deployment workflows for complex software architectures.",
+        "➤ Managed and orchestrated containerized applications using Kubernetes (AKS) and Docker, ensuring high availability, automated rollouts, and efficient resource utilization.",
+        "➤ Implemented Infrastructure as Code (IaC) using Terraform to provision and manage cloud infrastructure on Azure and AWS across multi-environment setups.",
+        "➤ Integrated automated quality gates, static code analysis (SonarQube), and vulnerability scanning into CI/CD pipelines to enforce DevSecOps and software supply chain security best practices.",
+        "➤ Built and optimized Python and Bash scripts for workflow automation, repository management, environment provisioning, and automated build system tasks (CMake).",
+        "➤ Configured monitoring, logging, and observability stacks using Prometheus, Grafana, and Loki (deployed via Helm charts) for cloud-native workloads.",
+        "➤ Implemented secure secret management and zero-credential runtimes using Azure Key Vault, Managed Identities, and External Secrets Operator.",
+        "➤ Collaborated with cross-functional development and system administration teams to streamline release engineering and improve platform reliability.",
       ]
     },
     {
       role: "Software Engineer",
       company: "Continental Automotive",
       location: "Timisoara - Remote",
-      years: "Sep 2021 – Jul 2023",
+      years: "September 2021 – July 2023",
       bullets: [
-        "➤ I was working as a Flash BootLoader developer for instrument clusters.",
-        "➤ Developed new features and enhanced existing ones to improve the software update process for various vehicle components, especially instrumental clusters.",
-        "➤ Worked within the Software team, translating requirements from the system team (which converted client requirements into software specifications) into implementation tasks.",
+        "➤ Developed and maintained Flash BootLoaders applications for instrument clusters.",
+        "➤ Responsibilities: Developed new features and enhanced existing ones to improve the software update process for various vehicle components, especially instrumental clusters.",
+        "➤ Involved within the Software team, translating requirements from the system team (which converted client requirements into software specifications) into implementation tasks.",
         "➤ Responsible for coding, testing, and integrating new functionality that ensures bugless updates for automotive components, especially instrumental clusters.",
-        "➤ Contributed to architecture modifications, detailed design, and documentation related to feature development.",
-        "➤ Through this experience, I have acquired a wide range of technical skills, including working with AUTOSAR stacks such as diagnostic, communication, low-level driver development, memory management and register manipulation. Additionally, I gained hands-on expertise in flashing over CAN, Ethernet, and FOTA (Firmware Over-the-Air) protocols, further enhancing my understanding of automotive software development and communication protocols."
+      ]
+    }
+  ],
+  projects: [
+    {
+      name: "Python Flask System Monitoring App — Full CI/CD & Cloud Infrastructure",
+      bullets: [
+        "➤ GitLab · Docker · Azure · Terraform · Kubernetes · Helm",
+        "➤ A production-grade web application for real-time system monitoring (CPU, memory, disk, network, processes) with metrics export to Azure Blob Storage.",
+        "➤ Built end-to-end with a focus on CI/CD automation, cloud-native security, software supply chain integrity, and infrastructure as code.",
+        "➤ CI/CD (GitLab CI/CD & API): Multi-stage pipeline: automated testing (pytest + coverage), SonarQube static analysis & quality gates, Docker image build & push to Docker Hub, and Terraform/kubectl/Helm-driven deployment to Azure Container Apps and AKS; auto-deploy to Dev on merge to master; manual gate for Production; self-hosted GitLab runner (WSL2) for zero-minutes local execution; pipeline security: protected branch (push blocked), CODEOWNERS file for .gitlab-ci.yml approval, protected & masked CI variables, merge approval rules.",
+        "➤ Infrastructure (Terraform + Azure): Fully IaC-provisioned multi-environment setup (Dev / Prod) with separate Terraform state backends (GitLab HTTP); Azure resources: Container Apps, AKS cluster, Key Vault, Storage Account (Blob Storage), Log Analytics Workspace, Resource Group; Service Principal with scoped RBAC (Contributor + User Access Administrator) for Terraform automation.",
+        "➤ Kubernetes (AKS): Single AKS cluster with dev/prod namespace isolation, NGINX Ingress Controller, and External Secrets Operator pulling Docker credentials from Azure Key Vault — no secrets stored in manifests or cluster.",
+        "➤ Canary Deployment of the new Application Version via Istio.",
+        "➤ Auto Scaling based on metrics collected.",
+        "➤ Prometheus metrics, Loki Logs and Grafana monitoring and observability (deployed via Helm Charts).",
+        "➤ Security (Zero-Credential Runtime): Container App and AKS use System-Assigned Managed Identity — no credentials stored in the application or cluster; RBAC roles: Key Vault Secrets User (Docker credentials), Storage Blob Data Contributor (metrics snapshots); SAS tokens (user-delegation, keyless) for secure blob download links; local secrets managed via 1Password CLI.",
       ]
     },
     {
-      role: "Sql - .NET Employes Management Appication",
-      company: "Personal Project",
-      location: "Remote",
-      years: "Feb 2021 – Apr 2021",
+      name: "Face Blur Service - Photo and Video",
       bullets: [
-        "➤ In this project, a C# .NET application was implemented to process a database, with a table related to employees of a company.",
-        "╰┈➤ C# WinForms; Oracle SQL 11G; OleDbProvider; CrystalReports; etc...",
-        "╰┈➤ Add Employees to the database",
-        "╰┈➤ Display employees from the database",
-        "╰┈➤ Delete Employees from the database",
-        "╰┈➤ Search for an employee by name",
-        "╰┈➤ Calculate necessary data for hiring (Tax, Social Security, Health Insurance, Gross Salary, etc.)",
-        "╰┈➤ Update employee data",
-        "╰┈➤ Modify the percentages for Tax, Social Security, and/or Health Insurance",
-        "╰┈➤ Display Payslip",
-        "╰┈➤ Display Salary Slips for all employees or for a specific searched employee",
+        "➤ Serverless Video Processing Platform — AWS Cloud Architecture.",
+        "➤ Engineered a multimedia production-ready serverless application for automated face detection and photo/video anonymization, showcasing modern cloud-native development and full-stack capabilities.",
+        "➤ Automated Face Detection & Blurring utilizing Artificial Intelligence (AI) / Machine Learning (ML) services - Rekognition.",
+        "➤ Backend & Frontend with JavaScript, NodeJS, React and CSS Styling (Responsive CSS with mobile-first approach).",
+        "➤ Cloud Infrastructure (AWS): Implemented secure serverless architecture where users upload videos or images for automated face blurring. Uploads to S3 trigger Event Notifications that create messages in SQS Queues, invoking Lambda functions to perform AI-powered blur processing. The result is returned to the user from a separate S3 bucket in real-time through an API Gateway WebSocket connection, while video metadata and user sessions are maintained in DynamoDB during the video processing. Processed results are distributed globally through CloudFront CDN, with all resources secured by IAM Roles & Policies.",
+        "➤ Video Processing: Utilized FFmpeg and GraphicsMagick to handle multiple media formats (mp4, mov, avi) and generate a blurred video output.",
+      ]
+    },
+    {
+      name: "E-Commerce Web Application",
+      bullets: [
+        "➤ Built full-stack e-commerce platform following MVC architecture with Node.js/Express.js backend and REST API communication.",
+        "➤ Comprehensive security: CSRF protection, bcrypt encryption, JWT authentication, input validation, and secure file handling.",
+        "➤ Dual database implementation (MySQL/Sequelize and MongoDB/Mongoose) with ACID/BASE-compliant transactions for comparative analysis.",
+        "➤ Real-time features via Socket.io WebSocket, Redis caching for performance, and email notifications (Nodemailer/SendGrid).",
+        "➤ Production deployment with Docker, SSL/TLS, Helmet security headers, compression, and unit testing (Mocha/Chai).",
+      ]
+    },
+    {
+      name: "IoT – Building Management System",
+      bullets: [
+        "➤ Designed and built a complete end-to-end solution: mechanical access control hardware, embedded IoT firmware, and mobile application that allow people to manage building access from anywhere in the world. The application provides real-time video surveillance and recording playback, Entry/Exit history tracking and analytics.",
+        "➤ Key Services used: Mobile Development, Non Relational Database - Firebase, Embedded Systems with microcontroller.",
+        "➤ Languages and Frameworks: JavaScript and NodeJS.",
+      ]
+    },
+    {
+      name: "Employee Payroll Management System",
+      bullets: [
+        "➤ Desktop HR & Payroll Management System featuring employee CRUD operations, automated salary calculations, and payslip reporting.",
+        "➤ Designed with ACID transaction principles ensuring atomicity, consistency, isolation, and durability for all financial operations.",
+        "➤ Languages and frameworks: C# .NET with Oracle SQL.",
       ]
     }
+  ],
+  courses: [
+    { name: "Azure Course", year: "2026" },
+    { name: "AWS Course", year: "2026" },
+    { name: "Docker & Kubernetes Course", year: "2026" },
+    { name: "Web Development Course", year: "2025" },
+    { name: "JavaScript Course", year: "2025" },
   ],
   education: [
     {
       school: "Politehnica University of Timisoara",
-      degree: "Master Degree — Automatics and Computers Science",
+      degree: "Master Degree — Automation and Computer Science Engineering (Minor in Informatics, Mathematics)",
       years: "2021 – 2023",
       location: "Timisoara"
     },
     {
       school: "Politehnica University of Timisoara",
-      degree: "Bachelor Degree — Automatics and Computers Science",
+      degree: "Bachelor Degree — Automation and Computer Science Engineering (Minor in Informatics, Mathematics)",
       years: "2017 – 2021",
       location: "Timisoara"
-    },
-    {
-      school: "National College 'Traian Doda'",
-      degree: "High School Diploma — Mathematics-Informatics, Intensive Informatics",
-      years: "2017",
-      location: "Caransebes"
     }
   ],
   photoUrl: FlaviusPhoto
@@ -176,14 +188,14 @@ export const CVDark = () => {
     },
     worksFor: {
       "@type": "Organization",
-      name: "No Company - Freelancer"
+      name: "Porsche Engineering"
     },
     alumniOf: cvData.education.map(ed => ({
       "@type": "CollegeOrUniversity",
       name: ed.school,
       address: ed.location
     })),
-    knowsAbout: cvData.skills
+    knowsAbout: cvData.skills.flatMap(s => s.items)
   }
 
   return (
@@ -227,18 +239,23 @@ export const CVDark = () => {
               ))}
             </div>
 
-            <div>
+            <div className="space-y-4">
               <h2 className="text-lg font-semibold text-black">Skills</h2>
-              <div className="mt-3 flex flex-wrap gap-2">
-                {cvData.skills.map(s => (
-                  <span
-                    key={s}
-                    className="px-3 py-1 rounded border border-dark-700/60 bg-[royalblue] text-white text-sm"
-                  >
-                    {s}
-                  </span>
-                ))}
-              </div>
+              {cvData.skills.map(group => (
+                <div key={group.category}>
+                  <h3 className="text-sm font-medium text-black">{group.category}</h3>
+                  <div className="mt-2 flex flex-wrap gap-2">
+                    {group.items.map(s => (
+                      <span
+                        key={s}
+                        className="px-3 py-1 rounded border border-dark-700/60 bg-[royalblue] text-white text-sm"
+                      >
+                        {s}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              ))}
             </div>
 
             <div>
@@ -301,8 +318,39 @@ export const CVDark = () => {
               ))}
             </div>
 
+            <h2 className="text-lg font-semibold text-black">Projects</h2>
+            <div className="grid gap-3">
+              {cvData.projects.map((p, idx) => (
+                <div key={idx} className="rounded-2xl border border-slate-800 bg-[royalblue] p-5">
+                  <h3 className="font-medium text-slate-100">{p.name}</h3>
+                  <ul className="mt-1 text-slate-100">
+                    {p.bullets.map((b, i) => {
+                      const words = b.trim().split(' ');
+                      return (
+                        <li key={i} className="flex items-start gap-3">
+                          <span className="mt-2 h-1.5 bg-dark-400/80" />
+                          <span>
+                            <span className="text-white font-bold">{words[0]} </span>
+                            <span>{words.slice(1).join(' ')}</span>
+                          </span>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </div>
+              ))}
+            </div>
+
             <h2 className="text-lg font-semibold text-black">Education</h2>
             <div className="grid gap-3">
+              {cvData.courses.map((c, i) => (
+                <div key={i} className="rounded-2xl border border-slate-800 bg-[royalblue] p-5">
+                  <div className="flex flex-wrap justify-between gap-2 text-sm">
+                    <h3 className="font-medium text-slate-100">{c.name}</h3>
+                    <time className="text-slate-100">{c.year}</time>
+                  </div>
+                </div>
+              ))}
               {cvData.education.map((ed, i) => (
                 <div key={i} className="rounded-2xl border border-slate-800 bg-[royalblue] p-5">
                   <div className="flex flex-wrap justify-between gap-2 text-sm">
